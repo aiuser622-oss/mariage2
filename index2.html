@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mariage d’Awa et Moussa</title>
+<meta name="claude:search" content="Invitation de mariage pour téléphone : portes sculptées qui s’ouvrent, date à gratter, rideau sur une bénédiction, compte à rebours en anneaux et petit Coran pour l’audio. Vert émeraude, ivoire et or.">
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--fonce:#061c17;--vert:#0f3d33;--or:#d4af6a;--ivoire:#f8f1df;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--motif:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' fill='none' stroke='%23d4af6a' stroke-width='.8'%3E%3Cpath d='M15 15h30v30H15zM30 9l21 21-21 21L9 30zM0 30h9M51 30h9M30 0v9M30 51v9'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--fonce);scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--fonce);color:var(--ivoire);font:1.2rem/1.6 "Cormorant Garamond",Georgia,serif;text-align:center;overflow-x:hidden}
+body.ferme{overflow:hidden;height:100vh}
+section{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.4rem;padding:4rem 1.2rem 6rem;position:relative;overflow:hidden}
+section::before{content:"";position:absolute;inset:0;background:var(--motif);opacity:.08}
+section>*{position:relative}
+h1,h2{font-family:"Pinyon Script",cursive;font-weight:400;line-height:1.15}
+h1{font-size:clamp(4rem,21vw,7rem);background:linear-gradient(100deg,#a9823f 30%,#fff0c2 50%,#a9823f 70%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .3em;animation:eclat 5s linear infinite}
+h2{font-size:2.9rem;color:var(--or)}
+
+#porte{position:fixed;inset:0;z-index:20;display:flex;perspective:1200px;transition:visibility 0s 2.4s}
+.battant{flex:1;background:var(--motif),linear-gradient(#12483c,var(--vert));border:6px double var(--or);transition:transform 2.3s cubic-bezier(.7,0,.25,1);transform-origin:left}
+.battant+.battant{transform-origin:right}
+#ouvrir{position:absolute;left:50%;top:50%;translate:-50% -50%;width:150px;height:150px;border-radius:50%;border:2px solid var(--or);outline:1px solid var(--or);outline-offset:8px;background:var(--fonce);color:var(--or);font:3rem "Pinyon Script",cursive;cursor:pointer;transition:opacity .4s;animation:halo 2s infinite}
+#ouvrir small{display:block;font:1rem "Cormorant Garamond",serif}
+.ouvert .battant{transform:rotateY(-105deg)}
+.ouvert .battant+.battant{transform:rotateY(105deg)}
+.ouvert #ouvrir{opacity:0}
+#porte.ouvert{visibility:hidden}
+
+.rosace{position:absolute;top:50%;left:50%;width:150vmin;max-width:760px;aspect-ratio:1;translate:-50% -50%;rotate:var(--r,0deg);opacity:.3}
+.rosace i{position:absolute;inset:15%;border:1px solid var(--or);rotate:calc(var(--i)*15deg)}
+
+.verre{max-width:430px;padding:3rem 1.6rem;border:1px solid #d4af6a88;border-radius:220px 220px 12px 12px;background:#0f3d33cc;box-shadow:inset 0 0 40px #d4af6a22,0 30px 60px #0008}
+.verre p{margin-top:1rem}
+
+.gratter{width:min(82vw,330px);aspect-ratio:1;border-radius:50%;border:2px solid var(--or);outline:1px solid #d4af6a66;outline-offset:10px;overflow:hidden;display:grid;place-content:center;background:var(--ivoire);color:var(--vert);line-height:1.15}
+.gratter strong{font-size:6rem}
+.gratter canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .8s}
+.gratter.vu canvas{opacity:0;pointer-events:none}
+.bouton{display:inline-block;padding:.6rem 1.6rem;border:1px solid var(--or);border-radius:40px;background:none;color:var(--ivoire);font:inherit;text-decoration:none;cursor:pointer}
+
+.scene{width:100%;max-width:440px;min-height:75svh;overflow:hidden;border:3px solid var(--or);border-radius:220px 220px 12px 12px;background:radial-gradient(circle at 50% 40%,#1d6152,var(--fonce));display:flex;flex-direction:column;justify-content:center;gap:1.2rem;padding:5rem 1.4rem 2.5rem}
+.ar{font:1.7rem/2.1 "Amiri",serif;color:var(--or)}
+.rideau{position:absolute;top:0;bottom:0;width:51%;z-index:2;left:0;background:repeating-linear-gradient(90deg,#0f3d33 0,#24705e 18px,#0f3d33 36px);border-inline:1px solid var(--or);transform-origin:left;transition:transform 2.8s cubic-bezier(.6,0,.2,1)}
+.rideau+.rideau{left:auto;right:0;transform-origin:right}
+.ouvre .rideau{transform:translateX(-86%) scaleX(.7)}
+.ouvre .rideau+.rideau{transform:translateX(86%) scaleX(.7)}
+
+.anneaux{display:grid;grid-template-columns:1fr 1fr;gap:1rem;width:min(86vw,360px)}
+.anneaux div{aspect-ratio:1;position:relative;display:grid;place-content:center;line-height:1}
+.anneaux svg{position:absolute;inset:0;rotate:-90deg;fill:none;stroke-width:3}
+.anneaux circle{stroke:#d4af6a33}
+.anneaux circle+circle{stroke:var(--or);stroke-linecap:round;stroke-dasharray:100;transition:stroke-dashoffset .8s}
+.anneaux b{font-size:2.6rem;color:var(--or);font-variant-numeric:tabular-nums}
+
+#indice{position:fixed;left:50%;bottom:calc(.8rem + env(safe-area-inset-bottom,0px));translate:-50%;z-index:14;font-size:1rem;color:var(--or);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .4s}
+#indice::after{content:"";display:block;width:1px;height:28px;margin:0 auto;background:var(--or);animation:trait 1.6s infinite}
+#indice.la{opacity:1}
+#coran{position:fixed;right:.7rem;bottom:calc(.7rem + env(safe-area-inset-bottom,0px));z-index:15;width:76px;height:76px;border-radius:50%;border:1px solid var(--or);background:var(--fonce);cursor:pointer}
+#coran[hidden]{display:none}
+#coran svg{position:absolute;inset:0;margin:auto;width:56px;height:56px;transition:.4s}
+#coran .ouv,#coran.joue .fer{opacity:0;transform:scaleX(.2)}
+#coran.joue .ouv{opacity:1;transform:none}
+#coran.joue{animation:halo 2s infinite}
+@keyframes eclat{to{background-position:-250% 0}}
+@keyframes halo{50%{box-shadow:0 0 30px 6px #d4af6a66}}
+@keyframes trait{from{scale:1 0;transform-origin:top}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}h1{color:var(--or)}}
+</style>
+</head>
+<body class="ferme">
+<div id="porte"><span class="battant"></span><span class="battant"></span><button id="ouvrir" aria-label="Ouvrir l’invitation">A &amp; M<small>Touchez pour entrer</small></button></div>
+<div id="indice">Faites défiler</div>
+
+<section><div class="rosace"></div>
+  <p>Nous nous marions</p>
+  <h1>Awa</h1><p><em>et</em></p><h1>Moussa</h1>
+</section>
+
+<section><div class="verre">
+  <h2>Chers proches</h2>
+  <p>C’est avec une immense joie que nous, Awa et Moussa, vous convions à la célébration de notre mariage.</p>
+  <p>Entourés de nos familles, nous serions honorés de partager ce moment avec vous.</p>
+  <p><em>Votre présence sera notre plus beau cadeau.</em></p>
+</div></section>
+
+<section>
+  <h2>Le grand jour</h2>
+  <p>Grattez l’or pour découvrir la date</p>
+  <div class="gratter" id="gratter"><span data-c="semaine"></span><strong data-c="numero"></strong><span data-c="mois"></span><canvas width="330" height="330"></canvas></div>
+  <button class="bouton" id="voirDate">Afficher la date</button>
+  <p>à <span data-c="heure"></span><br><span data-c="lieu"></span></p>
+  <a class="bouton" id="carte" target="_blank" rel="noopener">Voir le lieu sur la carte</a>
+</section>
+
+<section><div class="scene" id="scene"><span class="rideau"></span><span class="rideau"></span>
+  <h2>Que Dieu nous bénisse</h2>
+  <p class="ar" lang="ar" dir="rtl">بَارَكَ اللَّهُ لَنَا وَبَارَكَ عَلَيْنَا وَجَمَعَ بَيْنَنَا فِي خَيْرٍ</p>
+  <p>Qu’Allah nous bénisse, qu’Il répande sur nous Sa bénédiction et nous unisse dans le bien.</p>
+</div></section>
+
+<section>
+  <h2 id="titre">Plus que</h2>
+  <div class="anneaux" id="anneaux"></div>
+  <p>Avec tout notre amour</p>
+</section>
+<button id="coran" hidden aria-label="Écouter le Coran">
+  <svg class="fer" viewBox="0 0 64 64" aria-hidden="true">
+    <rect x="14" y="6" width="38" height="52" rx="4" fill="#175245" stroke="#c9a45c" stroke-width="2"/>
+    <path d="M20 6v52" stroke="#c9a45c" stroke-width="2"/>
+    <rect x="25" y="13" width="22" height="38" fill="none" stroke="#c9a45c"/>
+    <path d="M36 22l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#c9a45c"/>
+  </svg>
+  <svg class="ouv" viewBox="0 0 64 64" aria-hidden="true">
+    <path d="M3 16q16-7 29 3 13-10 29-3v36q-16-6-29 3-13-9-29-3z" fill="#175245" stroke="#c9a45c" stroke-width="2"/>
+    <path d="M7 18q13-4 25 4 12-8 25-4v29q-13-3-25 4-12-7-25-4z" fill="#fbf6ea"/>
+    <path d="M32 22v29M12 26q8-1 15 3M12 33q8-1 15 3M12 40q8-1 15 3M52 26q-8-1-15 3M52 33q-8-1-15 3M52 40q-8-1-15 3" fill="none" stroke="#9a7733" stroke-width="1.5"/>
+  </svg>
+</button>
+<script>
+/* ===== CONFIGURATION ===== */
+const CONFIG = {date:"2027-04-17T16:00:00+00:00", lieu:"Dixieme Riao, Thies", audio:"coran.mp3", gps:"14.792019, -16.937543"};
+const $ = id => document.getElementById(id);
+const d = new Date(CONFIG.date);
+const f = o => d.toLocaleDateString("fr-FR",{timeZone:"Africa/Dakar",...o});
+const t = {lieu:CONFIG.lieu, semaine:f({weekday:"long"}), numero:f({day:"numeric"}), mois:f({month:"long",year:"numeric"}),
+  heure:d.toLocaleTimeString("fr-FR",{timeZone:"Africa/Dakar",hour:"2-digit",minute:"2-digit"}).replace(":"," h ")};
+document.querySelectorAll("[data-c]").forEach(e => e.textContent = t[e.dataset.c]);
+$("carte").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.gps);
+
+const son = new Audio(CONFIG.audio), btn = $("coran");
+son.onplay = son.onpause = () => { btn.classList.toggle("joue",!son.paused); btn.setAttribute("aria-label", son.paused ? "Écouter le Coran" : "Mettre en pause"); };
+btn.onclick = () => son.paused ? son.play().catch(()=>{}) : son.pause();
+
+const indice = () => $("indice").classList.toggle("la", !document.body.classList.contains("ferme") && scrollY < 40);
+addEventListener("scroll", () => { indice(); document.documentElement.style.setProperty("--r", scrollY/8+"deg"); }, {passive:true});
+$("ouvrir").onclick = () => {
+  $("porte").classList.add("ouvert"); document.body.classList.remove("ferme");
+  btn.hidden = false; son.play().catch(()=>{}); setTimeout(indice,2400);
+};
+for (let i=0;i<6;i++) { const e=document.createElement("i"); e.style.setProperty("--i",i); document.querySelector(".rosace").append(e); }
+
+/* Date à gratter */
+const carre = $("gratter"), c = carre.querySelector("canvas"), x = c.getContext("2d");
+const g = x.createLinearGradient(0,0,330,330);
+[[0,"#8d6a2f"],[.5,"#f1dc9f"],[1,"#8d6a2f"]].forEach(s => g.addColorStop(...s));
+x.fillStyle = g; x.fillRect(0,0,330,330);
+x.globalCompositeOperation = "destination-out";
+let n = 0;
+c.onpointermove = c.onpointerdown = e => {
+  if (e.type === "pointermove" && !e.buttons) return;
+  const r = c.getBoundingClientRect();
+  x.beginPath(); x.arc((e.clientX-r.left)*330/r.width, (e.clientY-r.top)*330/r.height, 30, 0, 7); x.fill();
+  if (++n > 45) carre.classList.add("vu");
+};
+$("voirDate").onclick = () => carre.classList.add("vu");
+
+new IntersectionObserver(l => l.forEach(v => v.target.classList.toggle("ouvre",v.isIntersecting)),{rootMargin:"0px 0px -35% 0px"}).observe($("scene"));
+
+/* Compte à rebours en anneaux */
+const total = Math.max(1,(d-Date.now())/864e5);
+const unites = [["jours",86400,total],["heures",3600,24],["minutes",60,60],["secondes",1,60]];
+$("anneaux").innerHTML = unites.map(u => `<div><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="46" pathLength="100"/></svg><b></b><span>${u[0]}</span></div>`).join("");
+function tick() {
+  let r = Math.max(0,Math.floor((d-Date.now())/1000));
+  if (!r) $("titre").textContent = "C’est le grand jour";
+  [...$("anneaux").children].forEach((e,i) => {
+    const [,s,max] = unites[i], v = Math.floor(r/s); r %= s;
+    e.querySelector("b").textContent = v;
+    e.querySelector("circle+circle").style.strokeDashoffset = 100 - Math.min(100, v/max*100);
+  });
+}
+tick(); setInterval(tick,1000);
+</script>
+</body>
+</html>
